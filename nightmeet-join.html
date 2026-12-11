@@ -9,14 +9,12 @@
  var type=new URLSearchParams(location.search).get("type")==="photo"?"photo":"join";
  var RETURN_URL="https://muse.ai/s/da-du-hui-saitamanaitomitogao-zhi-xaxt6xaxlo0yxw6m/LTxNzKkqGNYNZXNvMPLZbKs5zqBUgK2cGKSJVvF9vj4?joined="+type;
  var KEY="nightmeet2026_"+type+"_8dd05d0bf0ecdbe0e9f58fd2";
- var done=false;
- function back(){if(done)return;done=true;location.replace(RETURN_URL);}
- setTimeout(back,1500);
  var already=false;
  try{already=localStorage.getItem("nightmeet2026_counted_"+type)==="1";
  if(!already)localStorage.setItem("nightmeet2026_counted_"+type,"1");}catch(e){}
- if(already){back();return;}
- var img=new Image();img.onload=back;img.onerror=back;
- img.src="https://countapi.mileshilliard.com/api/v1/hit/"+encodeURIComponent(KEY)+"?t="+Date.now();
+ if(!already){
+   try{fetch("https://countapi.mileshilliard.com/api/v1/hit/"+encodeURIComponent(KEY)+"?t="+Date.now(),{keepalive:true,mode:"no-cors"});}catch(e){}
+ }
+ setTimeout(function(){location.replace(RETURN_URL);},350);
 })();
 </script></body></html>
