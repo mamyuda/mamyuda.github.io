@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参加を受け付けています</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0e13;color:#e8ecf1;font-family:-apple-system,sans-serif}p{font-size:15px}</style>
+</head><body><p>参加を受け付けています…</p>
+<script>
+(function(){
+ var type=new URLSearchParams(location.search).get("type")==="photo"?"photo":"join";
+ var RETURN_URL="https://muse.ai/s/da-du-hui-saitamanaitomitogao-zhi-xaxt6xaxlo0yxw6m/LTxNzKkqGNYNZXNvMPLZbKs5zqBUgK2cGKSJVvF9vj4?joined="+type;
+ var KEY="nightmeet2026_"+type+"_8dd05d0bf0ecdbe0e9f58fd2";
+ var done=false;
+ function back(){if(done)return;done=true;location.replace(RETURN_URL);}
+ setTimeout(back,1500);
+ var already=false;
+ try{already=localStorage.getItem("nightmeet2026_counted_"+type)==="1";
+ if(!already)localStorage.setItem("nightmeet2026_counted_"+type,"1");}catch(e){}
+ if(already){back();return;}
+ var img=new Image();img.onload=back;img.onerror=back;
+ img.src="https://countapi.mileshilliard.com/api/v1/hit/"+encodeURIComponent(KEY)+"?t="+Date.now();
+})();
+</script></body></html>
